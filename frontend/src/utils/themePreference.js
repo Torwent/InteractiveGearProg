@@ -18,8 +18,8 @@ export function applyThemePreference(preference) {
   const root = document.documentElement;
 
   if (normalized === 'system') {
-    root.removeAttribute('datatheme');
-    root.style.removeProperty('colorscheme');
+    root.removeAttribute('data-theme');
+    root.style.removeProperty('color-scheme');
     return;
   }
 

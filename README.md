@@ -56,6 +56,31 @@ If you want to fork or adapt this project:
 
 For a **minimal, ready-to-fork template** (without site extras like changelog, FAQ, pagecount), see the [`minimal-template` branch](https://github.com/Madssb/InteractiveGearProg/tree/minimal-template).
 
+## Custom lists and presets
+
+The home page (`frontend/src/lists/`) lets people build their own lists with sections, groups and items. It needs no backend: lists are saved in the browser and share links contain the list itself.
+
+- **Add a preset**: create a JSON file in `data/presets/` (create the folder if needed). `order` sets its place in the dropdown, and `license` is optional. An item is either a name or `[name, icon]`, where `icon` is an item ID.
+
+  ```json
+  {
+    "id": "example",
+    "order": 3,
+    "name": "Example preset",
+    "author": "Author name",
+    "url": "https://example.com",
+    "sections": [
+      { "name": "Early game", "groups": [["Climbing boots", "70 ranged"], [["God cape", 2412]]] }
+    ]
+  }
+  ```
+
+- **Ladlor's presets** are read from `data/logic/` and `data/generated/`, so chart updates appear automatically.
+- **Refresh the searchable items** after updating `data/cache/names.json`: `python3 tools/build_item_catalog.py`.
+- **Run the tests**: `npm test` inside `frontend/`.
+
+The original chart is still available at `/#/classic`.
+
 ## Repository structure
 
 | **Path** | **Purpose** |

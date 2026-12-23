@@ -282,11 +282,11 @@ export default function ChartPage(){
         let shareUrl;
         // dont redo url construction if already in shareview
         if (isProgressShareView) {
-            shareUrl = `${base}#/${location.search}`;
+            shareUrl = `${base}#/classic${location.search}`;
         } else {
             const encoded = encodeProgress(milestonesComplete, canonicalSequence);
             if (!encoded) return;
-            shareUrl = `${base}#/?progress=${encoded}`;
+            shareUrl = `${base}#/classic?progress=${encoded}`;
         }
         try {
             await navigator.clipboard.writeText(shareUrl);

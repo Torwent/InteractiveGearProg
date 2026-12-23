@@ -1,0 +1,382 @@
+.list-page {
+  --panel: light-dark(#f1f1f1, #383838);
+  --line: light-dark(var(--node-border-light), var(--node-border-dark));
+  --accent: light-dark(#0b57d0, #7ab7ff);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.list-page button:not(.node),
+.list-page select,
+.list-page input {
+  font: inherit;
+  color: inherit;
+  background: light-dark(#e6e6e6, #4a4a4a);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 6px 10px;
+}
+
+.list-page button {
+  cursor: pointer;
+}
+
+.list-page button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.list-page :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.list-page button.danger {
+  color: light-dark(#a80000, #ff9d94);
+}
+
+.list-toolbar,
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.list-toolbar {
+  justify-content: center;
+}
+
+.list-toolbar select {
+  margin-left: 6px;
+  max-width: 70vw;
+}
+
+.list-page [role="status"] {
+  min-height: 1.3em;
+  margin: 10px 0;
+}
+
+.list-credit {
+  font-size: 0.9rem;
+  margin: 0 0 10px;
+}
+
+.list-error {
+  color: light-dark(#a80000, #ff9d94);
+}
+
+.list-page .share-url {
+  display: block;
+  width: min(100%, 700px);
+  box-sizing: border-box;
+  margin: 0 auto 12px;
+}
+
+.list-section {
+  margin-bottom: 40px;
+}
+
+.list-section h2 {
+  margin: 10px 0 16px;
+  font-size: 1.25rem;
+}
+
+.list-page button.section-toggle {
+  background: none;
+  border-color: transparent;
+}
+
+.section-count {
+  margin-left: 8px;
+  font-size: 0.85rem;
+  font-weight: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+.list-page button.node {
+  box-sizing: content-box;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  background-color: transparent;
+}
+
+.list-page button.node.complete {
+  background-color: light-dark(#9fdc9c, var(--complete-dark));
+}
+
+.list-page .node {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: var(--node-size);
+  height: var(--node-size);
+  border: var(--border-width) solid var(--line);
+}
+
+.list-page .node > img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: scale-down;
+}
+
+.list-page .skill {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  max-width: 100%;
+}
+
+.list-page .skill > img {
+  width: 20px;
+  height: 20px;
+  object-fit: scale-down;
+}
+
+.list-page .skill > span {
+  font-size: 0.7rem;
+  line-height: 1.2;
+}
+
+.list-name {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.list-page .name-input {
+  font-weight: bold;
+}
+
+.editor-hint {
+  font-size: 0.9rem;
+}
+
+.editor-section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+.editor-section > header,
+.drag-ghost {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+}
+
+.editor-section > header {
+  flex-wrap: wrap;
+}
+
+.editor-section .name-input {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.drag-handle {
+  cursor: grab;
+  padding: 6px;
+  line-height: 1;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.editor-groups {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 12px 14px;
+}
+
+.editor-group {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+}
+
+.editor-group .node {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.list-page button.add-node {
+  border-style: dashed;
+  font-size: 1.3rem;
+}
+
+.list-page button.remove-group {
+  padding: 2px 8px;
+  background: none;
+  border-color: transparent;
+}
+
+.list-page button.add-group,
+.list-page button.add-section {
+  border-style: dashed;
+}
+
+.list-page button.add-section {
+  display: block;
+  width: 100%;
+  padding: 12px;
+}
+
+.drop-indicator {
+  position: fixed;
+  z-index: 20;
+  background: var(--accent);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.drag-source {
+  opacity: 0.35;
+}
+
+.drag-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0.9;
+  color: light-dark(var(--fg-light), var(--fg-dark));
+  background: light-dark(#f1f1f1, #383838);
+  border: 1px solid gray;
+  border-radius: 6px;
+}
+
+.drag-ghost img {
+  max-width: 36px;
+  max-height: 36px;
+}
+
+body.dragging,
+body.dragging * {
+  cursor: grabbing;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.list-modal {
+  width: min(560px, calc(100vw - 24px));
+  max-height: min(720px, calc(100dvh - 24px));
+  box-sizing: border-box;
+  padding: 0;
+  color: inherit;
+  background: light-dark(var(--bg-light), var(--bg-dark));
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.list-modal::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+.list-modal-body {
+  padding: 16px;
+}
+
+.list-modal header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.list-modal h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.list-page .item-search input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.item-results {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  height: 45vh;
+  overflow-y: auto;
+}
+
+.item-results li {
+  display: block;
+}
+
+.list-page .item-results button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border-color: transparent;
+}
+
+.list-page .item-results button:hover {
+  background: light-dark(#e6e6e6, #4a4a4a);
+}
+
+.result-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 0 0 40px;
+  height: 36px;
+}
+
+.result-icon > img {
+  max-width: 36px;
+  max-height: 36px;
+}
+
+.result-kind {
+  margin-left: auto;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.item-form {
+  display: grid;
+  gap: 14px;
+}
+
+.item-form label {
+  display: grid;
+  gap: 4px;
+}
+
+.item-form fieldset {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.icon-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.icon-options .node[aria-pressed="true"] {
+  border-color: var(--accent);
+  background-color: light-dark(#d7e6ff, #2f4763);
+}
+
+.list-footer {
+  margin-top: 50px;
+  font-size: 0.9rem;
+}

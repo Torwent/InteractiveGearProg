@@ -1,5 +1,6 @@
 import ChangelogPage from '@/pages/ChangelogPage';
 import ChartBuilderPage from '@/chartbuilder/ChartBuilderPage';
+import ListPage from '@/lists/ListPage';
 import ChartPage from '@/mainchart/ChartPage';
 import FaqPage from '@/pages/FaqPage';
 import PrivacyPage from '@/pages/PrivacyPage';
@@ -19,8 +20,9 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <HashRouter>
       <Routes>
-        <Route path="/" element={<ChartPage />} />
-        <Route path="/index.html" element={<ChartPage />} />
+        <Route path="/" element={<ListPage />} />
+        <Route path="/index.html" element={<ListPage />} />
+        <Route path="/classic" element={<ChartPage />} />
         <Route path="/changelog" element={<ChangelogPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/faq" element={<FaqPage />} />
