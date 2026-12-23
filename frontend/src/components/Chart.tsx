@@ -87,7 +87,9 @@ function Node({
   milestoneHidden,
 }: NodeProps) {
   let metadata = milestoneMetadata[milestone];
-  let imgUrl = metadata.imgUrl;
+  let imgUrl = metadata.imgUrl.startsWith("/")
+      ? `${import.meta.env.BASE_URL}${metadata.imgUrl.slice(1)}`
+      : metadata.imgUrl;
   let wikiUrl = metadata.wikiUrl;
   
   const isMainMetadata = "type" in metadata;

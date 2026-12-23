@@ -43,35 +43,35 @@ export default function ConfigMenu({
           value={showRetirement}
           onToggle={setShowRetirement}
           label="Enable retirement home items"
-          icon="/images/misc_icons/Collection_log.png"
+          icon={`${import.meta.env.BASE_URL}images/misc_icons/Collection_log.png`}
         />
         <ToggleButton
           id="bare-bones-toggle"
           value={showBareBones}
           onToggle={setShowBareBones}
           label="Enable bare bones mode"
-          icon="/images/misc_icons/Bones.png"
+          icon={`${import.meta.env.BASE_URL}images/misc_icons/Bones.png`}
         />
         <ToggleButton
           id="hide-skill"
           value={hide.skill}
           onToggle={v => setHide(prev => ({ ...prev, skill: v }))}
           label="Hide levels"
-          icon="/images/misc_icons/Stats_icon.png"
+          icon={`${import.meta.env.BASE_URL}images/misc_icons/Stats_icon.png`}
         />
         <ToggleButton
           id="hide-slayer"
           value={hide.slayer}
           onToggle={v => setHide(prev => ({ ...prev, slayer: v }))}
           label="Hide slayer rewards"
-          icon="/images/skill_icons/Slayer_icon.webp"
+          icon={`${import.meta.env.BASE_URL}images/skill_icons/Slayer_icon.webp`}
         />
         <ToggleButton
           id="theme-toggle"
           value={themePreference !== 'system'}
           onToggle={() => setThemePreference(nextThemePreference)}
           label={`Theme: ${themeLabel}`}
-          icon="/images/misc_icons/Light_orb.png"
+          icon={`${import.meta.env.BASE_URL}images/misc_icons/Light_orb.png`}
         />
       </div>
     </div>

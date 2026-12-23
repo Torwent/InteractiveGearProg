@@ -331,7 +331,7 @@ export default function ChartPage(){
                         id="options-button"
                         aria-label="Show settings"
                     >
-                        <img src="/images/misc_icons/Settings.png"/>
+                        <img src={`${import.meta.env.BASE_URL}images/misc_icons/Settings.png`}/>
                     </button>
             </div>
             {showOptions && (
